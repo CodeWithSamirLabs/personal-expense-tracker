@@ -1,0 +1,38 @@
+expenses = []
+
+for i in range(2):
+    expense_type = input("Enter expense type: ")
+    amount = int(input("Enter amount: "))
+
+    expense = {
+        "Type": expense_type,
+        "Amount": amount
+    }
+
+    expenses.append(expense)
+
+print("\n===== ALL EXPENSES =====")
+
+for expense in expenses:
+    print("Type:", expense["Type"])
+    print("Amount:", expense["Amount"])
+
+total = 0
+
+for expense in expenses:
+    total += expense["Amount"]
+
+print("Total Expense:", total)
+
+search = input("\nEnter expense type to search: ")
+found = False
+
+for expense in expenses:
+    if expense["Type"].lower() == search.lower():
+        print("Expense Found:", expense)
+        found = True
+
+if not found:
+    print("Expense not found")
+
+print("\n===== PROGRAM COMPLETED =====")
